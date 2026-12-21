@@ -1,4 +1,5 @@
 "use client";
+
 import {
   Navbar,
   NavBody,
@@ -12,11 +13,8 @@ import {
 } from "@/components/ui/resizable-navbar";
 import { useState } from "react";
 import Link from "next/link";
-
 import { IconChevronDown } from "@tabler/icons-react";
-
 import { goldButton } from "@/lib/button-styles";
-
 
 export function NavbarDemo() {
   const navItems = [
@@ -55,6 +53,7 @@ export function NavbarDemo() {
           <NavbarLogo />
           <NavItems items={navItems} />
           <NavbarButton
+            as={Link}
             href="/contact-us"
             variant="primary"
             className={goldButton}
@@ -87,7 +86,6 @@ export function NavbarDemo() {
                   <span className="block">{item.name}</span>
                   {item.children && <IconChevronDown size={16} />}
                 </Link>
-
                 {item.children && (
                   <div className="mt-2 flex flex-col gap-2 border-l border-brand-700 pl-4">
                     {item.children.map((child) => (
@@ -104,8 +102,8 @@ export function NavbarDemo() {
                 )}
               </div>
             ))}
-
             <NavbarButton
+              as={Link}
               href="/contact-us"
               onClick={() => setIsMobileMenuOpen(false)}
               variant="primary"

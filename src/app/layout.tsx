@@ -5,6 +5,8 @@ import "./globals.css";
 import { SmoothScroll } from "@/components/shared/SmoothScroll";
 import { ScrollProgress } from "@/components/shared/ScrollProgress";
 import { ScrollToTop } from "@/components/shared/ScrollToTop";
+import { NavbarDemo } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
 
 
 const cormorant = Cormorant_Garamond({
@@ -19,7 +21,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Meridian Mortgage | Home Financing in the UAE",
+  title: "Glide Mortgage | Home Financing in the UAE",
   description: "Home financing and mortgage solutions across the UAE",
 };
 
@@ -29,11 +31,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${cormorant.variable} ${jakarta.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-brand-950 overflow-x-clip">
+      <body className="min-h-full flex flex-col bg-ivory overflow-x-clip">
         <SmoothScroll>
           <ScrollToTop />
           <ScrollProgress />
+          <NavbarDemo />
           {children}
+          <Footer />
         </SmoothScroll>
       </body>
     </html>

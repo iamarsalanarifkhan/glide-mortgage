@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Reveal, RevealItem } from "../shared/Reveal";
 import { goldButton } from "@/lib/button-styles";
-import { AuroraBackground } from "../ui/aurora-background";
+
 
 
 export const WhyChoose = () => {

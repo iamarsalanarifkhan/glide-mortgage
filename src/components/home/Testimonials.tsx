@@ -20,7 +20,7 @@ export const Testimonials = () => {
           <SectionHeader
             label="Testimonials"
             title="Real Stories. Real Homeowners."
-            description="Hear from customers who have worked with MyMortgage on their property financing journey."
+            description="Hear from customers who have worked with Glide Mortgage on their property financing journey."
           />
         </Reveal>
         <Reveal type="scale">

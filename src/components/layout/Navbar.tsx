@@ -42,7 +42,7 @@ export function NavbarDemo() {
     },
     { name: "Blog", link: "/blog" },
     { name: "FAQs", link: "/#faqs" },
-    { name: "Contact Us", link: "/#contact-us" },
+    { name: "Contact Us", link: "/contact-us" },
   ];
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -55,7 +55,7 @@ export function NavbarDemo() {
           <NavbarLogo />
           <NavItems items={navItems} />
           <NavbarButton
-            href="/#contact-us"
+            href="/contact-us"
             variant="primary"
             className={goldButton}
           >
@@ -106,7 +106,7 @@ export function NavbarDemo() {
             ))}
 
             <NavbarButton
-              href="/#contact-us"
+              href="/contact-us"
               onClick={() => setIsMobileMenuOpen(false)}
               variant="primary"
               className={`${goldButton} w-full`}

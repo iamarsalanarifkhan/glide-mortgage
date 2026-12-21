@@ -1,5 +1,3 @@
-import { Footer } from "@/components/layout/Footer";
-import { NavbarDemo } from "@/components/layout/Navbar";
 import { Hero } from "@/components/home/Hero";
 import { Products } from "@/components/home/Products";
 import { Steps } from "@/components/home/Steps";
@@ -11,7 +9,7 @@ import { Calculator } from "@/components/home/Calculator";
 export default function Home() {
   return (
     <main className="overflow-x-clip">
-      <NavbarDemo />
+      
       <main>
         <Hero />
         <Products />
@@ -22,7 +20,7 @@ export default function Home() {
         <Faqs />
         <Contact />
       </main>
-      <Footer />
+   
     </main>
   );
 }

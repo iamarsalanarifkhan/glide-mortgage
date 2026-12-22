@@ -39,7 +39,7 @@ export function NavbarDemo() {
       ],
     },
     { name: "Blog", link: "/blog" },
-    { name: "FAQs", link: "/#faqs" },
+    { name: "FAQs", link: "/faqs" },
     { name: "Contact Us", link: "/contact-us" },
   ];
 

@@ -1,12 +1,7 @@
-import { faqs } from "@/data/faqs"
-import { SectionHeader } from "../shared/SectionHeader"
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { SectionHeader } from "../shared/SectionHeader";
 import { Reveal } from "../shared/Reveal";
+import { FaqAccordion } from "../shared/FaqAccordion";
+
 export const Faqs = () => {
   return (
     <section id="faqs" className="bg-ivory-2 py-26 text-ink">
@@ -19,31 +14,8 @@ export const Faqs = () => {
           />
         </Reveal>
 
-        <Accordion
-          type="single"
-          collapsible
-          defaultValue="faq-1"
-          className="mx-auto mt-13 flex max-w-[860px] flex-col gap-3"
-        >
-          {faqs.map((faq, index) => {
-            return (
-              <Reveal key={faq.id} delay={index * 0.07}>
-                <AccordionItem
-                  value={`faq-${faq.id}`}
-                  className="rounded-2xl border border-ink/10 bg-white transition-colors duration-200 last:border-b data-[state=open]:border-gold-dark"
-                >
-                  <AccordionTrigger className="px-6.5 py-5.5 font-heading text-[22px] font-semibold text-ink hover:text-gold-dark hover:no-underline active:text-gold-dark [&>svg]:text-gold-dark">
-                    {faq.question}
-                  </AccordionTrigger>
-                  <AccordionContent className="px-6.5 pb-6 text-[15.5px] text-ink-soft">
-                    {faq.answer}
-                  </AccordionContent>
-                </AccordionItem>
-              </Reveal>
-            );
-          })}
-        </Accordion>
+        <FaqAccordion className="mx-auto mt-13 max-w-[860px]" />
       </div>
     </section>
   );
-}
+};

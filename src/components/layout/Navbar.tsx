@@ -20,7 +20,7 @@ export function NavbarDemo() {
   const navItems = [
     { name: "Home", link: "/" },
     { name: "About Us", link: "/about-us" },
-    { name: "Mortgage Calculator", link: "/#calculator" },
+    { name: "Mortgage Calculator", link: "/calculator" },
     {
       name: "Mortgage Products",
       link: "/products",

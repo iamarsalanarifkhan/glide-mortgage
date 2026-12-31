@@ -12,6 +12,7 @@ import {
   MobileNavMenu,
 } from "@/components/ui/resizable-navbar";
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { IconChevronDown } from "@tabler/icons-react";
 import { goldButton } from "@/lib/button-styles";
@@ -34,8 +35,14 @@ export function NavbarDemo() {
           name: "Non-Resident Mortgage",
           link: "/products/non-resident-mortgage",
         },
-        { name: "Equity Release", link: "/products/equity-release" },
-        { name: "Handover Finance", link: "/products/handover-finance" },
+        {
+          name: "Equity Release",
+          link: "/products/equity-release",
+        },
+        {
+          name: "Handover Finance",
+          link: "/products/handover-finance",
+        },
       ],
     },
     { name: "Blog", link: "/blog" },
@@ -45,13 +52,18 @@ export function NavbarDemo() {
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
+  const pathname = usePathname();
+  const isBlogDetail = pathname.startsWith("/blog/");
+
   return (
     <header className="relative w-full">
       <Navbar>
         {/* Desktop Navigation */}
-        <NavBody>
+        <NavBody className={isBlogDetail ? "bg-brand-950" : ""}>
           <NavbarLogo />
+
           <NavItems items={navItems} />
+
           <NavbarButton
             as={Link}
             href="/contact-us"
@@ -63,9 +75,10 @@ export function NavbarDemo() {
         </NavBody>
 
         {/* Mobile Navigation */}
-        <MobileNav>
+        <MobileNav className={isBlogDetail ? "bg-brand-950" : ""}>
           <MobileNavHeader>
             <NavbarLogo />
+
             <MobileNavToggle
               isOpen={isMobileMenuOpen}
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -84,8 +97,10 @@ export function NavbarDemo() {
                   className="relative inline-flex items-center gap-1 text-white/90 hover:text-gold"
                 >
                   <span className="block">{item.name}</span>
+
                   {item.children && <IconChevronDown size={16} />}
                 </Link>
+
                 {item.children && (
                   <div className="mt-2 flex flex-col gap-2 border-l border-brand-700 pl-4">
                     {item.children.map((child) => (
@@ -102,6 +117,7 @@ export function NavbarDemo() {
                 )}
               </div>
             ))}
+
             <NavbarButton
               as={Link}
               href="/contact-us"
